@@ -20,6 +20,7 @@ public class Lang {
         /* This utility class should not be instantiated */
     }
 
+    @SuppressWarnings("unused")
     public static Map<String, String> init(NexusPlugin plugin, File langFile) {
         String globLang = Objects.requireNonNull(Bukkit.getPluginManager().getPlugin("NexusCore")).getConfig().getString("lang", "en");
         return init(plugin, langFile, globLang);
@@ -73,7 +74,7 @@ public class Lang {
                 if (!temp.createNewFile()) throw new IOException("Failed to create temp file!");
 
                 BufferedWriter writer = new BufferedWriter(new FileWriter(temp));
-                BufferedReader reader = new BufferedReader(new InputStreamReader(URI.create(plugin.lang().replace("lang-pld", lang)).toURL().openStream()));
+                BufferedReader reader = new BufferedReader(new InputStreamReader(URI.create(plugin.getLangUrl().replace("lang-pld", lang)).toURL().openStream()));
 
                 String ln;
                 while ((ln = reader.readLine()) != null) {
@@ -93,7 +94,7 @@ public class Lang {
 
     private static void writeToFile(NexusPlugin plugin, File langFile) throws IOException {
         BufferedWriter writer = new BufferedWriter(new FileWriter(langFile));
-        BufferedReader reader = new BufferedReader(new InputStreamReader(URI.create(plugin.lang().replace("lang-pld", "en")).toURL().openStream()));
+        BufferedReader reader = new BufferedReader(new InputStreamReader(URI.create(plugin.getLangUrl().replace("lang-pld", "en")).toURL().openStream()));
 
         String ln;
         while ((ln = reader.readLine()) != null) {

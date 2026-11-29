@@ -146,7 +146,7 @@ public final class NexusCore extends JavaPlugin implements NexusPlugin {
 
     @Override
     public String ver() {
-        return "2.2.0";
+        return "2.3.0-DEV";
     }
 
     @Override
@@ -157,11 +157,6 @@ public final class NexusCore extends JavaPlugin implements NexusPlugin {
     @Override
     public String prefix() {
         return prefix;
-    }
-
-    @Override
-    public String lang() {
-        return "https://synkdev.cc/storage/translations/lang-pld/NexusCore/lang-core.json";
     }
 
     @Override
