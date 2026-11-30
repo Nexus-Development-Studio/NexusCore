@@ -28,6 +28,7 @@ public class Lang {
 
     public static Map<String, String> init(NexusPlugin plugin, File langFile, String lang) {
         Map<String, String> map = new HashMap<>();
+        if (lang == null) lang = "en";
         if (lang.equalsIgnoreCase("custom")) {
             if (langFile.exists()) {
                 try {
