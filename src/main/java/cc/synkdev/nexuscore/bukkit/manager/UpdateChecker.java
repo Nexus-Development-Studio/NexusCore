@@ -12,7 +12,6 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.nio.file.Files;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -58,6 +57,7 @@ public class UpdateChecker {
                 .filter(pluginData -> !pluginData.getDisabled())
                 .filter(pluginData -> pluginData.getVersionCurr() != null)
                 .filter(pluginData -> !pluginData.getVersionCurr().endsWith("-DEV"))
+                .filter(pluginData -> !pluginData.getVersionCurr().endsWith("-SNAPSHOT"))
                 .filter(pluginData -> !pluginData.getVersionCurr().equals(pluginData.getVersionNew()))
                 .toList();
     }

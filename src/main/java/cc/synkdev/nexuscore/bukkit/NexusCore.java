@@ -149,7 +149,7 @@ public final class NexusCore extends JavaPlugin implements NexusPlugin {
 
     @Override
     public String ver() {
-        return "2.3.0-DEV";
+        return "2.3.0";
     }
 
     @Override
