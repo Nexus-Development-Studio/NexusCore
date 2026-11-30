@@ -1,4 +1,4 @@
-package cc.synkdev.nexuscore.components.folia;
+package cc.synkdev.nexuscore.bukkit.objects.folia;
 
 public final class Platform {
     private Platform() {

@@ -1,7 +1,7 @@
 package cc.synkdev.nexuscore.bukkit.commands;
 
 import cc.synkdev.nexuscore.bukkit.NexusCore;
-import cc.synkdev.nexuscore.components.folia.Platform;
+import cc.synkdev.nexuscore.bukkit.objects.folia.Platform;
 import co.aikar.commands.BaseCommand;
 import co.aikar.commands.annotation.CommandAlias;
 import co.aikar.commands.annotation.CommandPermission;
