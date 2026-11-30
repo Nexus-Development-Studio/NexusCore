@@ -1,6 +1,6 @@
-package cc.synkdev.nexuscore.bukkit;
+package cc.synkdev.nexuscore.bukkit.manager;
 
-import cc.synkdev.nexuscore.components.NexusPlugin;
+import cc.synkdev.nexuscore.bukkit.objects.NexusPlugin;
 import com.google.gson.Gson;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -20,12 +20,27 @@ public class Lang {
         /* This utility class should not be instantiated */
     }
 
+    /**
+     * Initializes the lang map of the given plugin with the global language set in Core's config.
+     * If the global language is set to "custom", it will load the lang map from the provided langFile.
+     * @param plugin The plugin for which to initialize the lang map.
+     * @param langFile The file from which to load the lang map if the global language is set to "custom".
+     * @return A map containing the translations for the given plugin.
+     */
     @SuppressWarnings("unused")
     public static Map<String, String> init(NexusPlugin plugin, File langFile) {
         String globLang = Objects.requireNonNull(Bukkit.getPluginManager().getPlugin("NexusCore")).getConfig().getString("lang", "en");
         return init(plugin, langFile, globLang);
     }
 
+    /**
+     * Initializes the lang map of the given plugin with the specified language.
+     * If the language is set to "custom", it will load the lang map from the provided langFile.
+     * @param plugin The plugin for which to initialize the lang map.
+     * @param langFile The file from which to load the lang map if the global language is set to "custom".
+     * @param lang The language to use for the lang map.
+     * @return A map containing the translations for the given plugin.
+     */
     public static Map<String, String> init(NexusPlugin plugin, File langFile, String lang) {
         Map<String, String> map = new HashMap<>();
         if (lang == null) lang = "en";
@@ -133,6 +148,14 @@ public class Lang {
             throw new RuntimeException(e);
         }
     }
+
+    /**
+     * Translates a given key using the lang map of the provided plugin, replacing placeholders with the specified values.
+     * @param key The key to translate.
+     * @param spl The plugin for which to translate the key.
+     * @param placeholders The values to replace placeholders in the translated string.
+     * @return The translated string with placeholders replaced, or "Invalid translation!" if the key is not found.
+     */
     public static String translate(String key, NexusPlugin spl, String... placeholders) {
         String translatedString = Utils.color(spl.langMap().getOrDefault(key, "Invalid translation!"));
         try {

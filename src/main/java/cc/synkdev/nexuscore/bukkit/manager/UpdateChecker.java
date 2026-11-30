@@ -1,5 +1,6 @@
-package cc.synkdev.nexuscore.bukkit;
+package cc.synkdev.nexuscore.bukkit.manager;
 
+import cc.synkdev.nexuscore.bukkit.NexusCore;
 import cc.synkdev.nexuscore.bukkit.objects.PluginData;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -44,11 +45,9 @@ public class UpdateChecker {
 
     public static List<PluginData> checkOutated() {
         NexusCore.setPl(NexusCore.getInstance());
-        List<Plugin> synkPlugs = new ArrayList<>();
         core.getPlugins().clear();
         for (Plugin pl : Bukkit.getPluginManager().getPlugins()) {
             if (pl.getDescription().getAuthors().contains("Synk") || pl.getDescription().getAuthors().contains("NDS") || pl.getDescription().getAuthors().contains("Nexus Development Studio")) {
-                synkPlugs.add(pl);
                 if (!core.versions.containsKey(pl.getName())) core.versions.put(pl.getName(), pl.getDescription().getVersion());
                 core.getPlugins().add(pl.getDescription().getName());
             }
