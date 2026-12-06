@@ -145,7 +145,7 @@ public class Utils implements Listener {
         Map<String, Plugin> map = new HashMap<>();
         sCore.getPlugins().clear();
         for (Plugin pl : Bukkit.getPluginManager().getPlugins()) {
-            if (pl.getDescription().getAuthors().contains("Synk") || pl.getDescription().getAuthors().contains("Riddles")) {
+            if (pl.getDescription().getAuthors().contains("Synk") || pl.getDescription().getAuthors().contains("Nexus Development Studio") || pl.getDescription().getAuthors().contains("NDS")) {
                 map.put(pl.getName(), pl);
                 if (!sCore.versions.containsKey(pl.getName())) sCore.versions.put(pl.getName(), pl.getDescription().getVersion());
                 sCore.getPlugins().add(pl.getDescription().getName());
