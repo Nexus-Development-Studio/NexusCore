@@ -1,5 +1,6 @@
 package cc.synkdev.nexuscore.bukkit.objects;
 
+import cc.synkdev.nexuscore.components.PluginUpdate;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;

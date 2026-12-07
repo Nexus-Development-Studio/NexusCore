@@ -1,6 +1,6 @@
-package cc.synkdev.nexuscore.bukkit.manager;
+package cc.synkdev.nexuscore.bukkit;
 
-import cc.synkdev.nexuscore.bukkit.objects.NexusPlugin;
+import cc.synkdev.nexuscore.components.NexusPlugin;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
@@ -12,7 +12,6 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
 
-@SuppressWarnings("unused")
 public class NexusUtils {
     private NexusUtils() {
         /* This utility class should not be instantiated */

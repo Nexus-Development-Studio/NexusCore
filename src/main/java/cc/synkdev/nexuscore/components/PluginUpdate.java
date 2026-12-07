@@ -1,4 +1,4 @@
-package cc.synkdev.nexuscore.bukkit.objects;
+package cc.synkdev.nexuscore.components;
 
 import java.io.File;
 

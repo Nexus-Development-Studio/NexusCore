@@ -6,30 +6,10 @@
 
     <groupId>cc.synkdev</groupId>
     <artifactId>NexusCore</artifactId>
-    <version>2.3.0</version>
+    <version>2.2.0</version>
     <packaging>jar</packaging>
 
     <name>NexusCore</name>
-    <description>The library required to use all of Nexus Development Studio plugins.</description>
-    <url>https://github.com/Nexus-Development-Studio/NexusCore/</url>
-
-    <licenses>
-        <license>
-            <name>MIT-NRNR License</name>
-            <url>https://raw.githubusercontent.com/Nexus-Development-Studio/NexusCore/refs/heads/main/LICENSE</url>
-        </license>
-    </licenses>
-    <developers>
-        <developer>
-            <name>Synk_</name>
-            <email>synk.mc.dev@gmail.com</email>
-        </developer>
-    </developers>
-    <scm>
-        <connection>scm:git:https://github.com/Nexus-Development-Studio/NexusCore.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/Nexus-Development-Studio/NexusCore.git</developerConnection>
-        <url>https://github.com/Nexus-Development-Studio/NexusCore</url>
-    </scm>
 
     <properties>
         <java.version>25</java.version>
@@ -60,7 +40,6 @@
                 <artifactId>maven-shade-plugin</artifactId>
                 <version>3.6.2</version>
                 <configuration>
-                    <createDependencyReducedPom>false</createDependencyReducedPom>
                     <relocations>
                         <relocation>
                             <pattern>org.bstats</pattern>
@@ -105,82 +84,6 @@
                     </execution>
                 </executions>
             </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>flatten-maven-plugin</artifactId>
-                <version>1.9.0</version>
-                <configuration>
-                    <flattenMode>fatjar</flattenMode>
-                    <updatePomFile>true</updatePomFile>
-                    <pomElements>
-                        <name/>
-                        <description/>
-                        <url/>
-                        <developers/>
-                        <scm/>
-                    </pomElements>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>flatten</id>
-                        <phase>process-resources</phase>
-                        <goals><goal>flatten</goal></goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.1</version>
-                <executions>
-                    <execution>
-                        <id>sources</id>
-                        <goals><goal>jar-no-fork</goal></goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.12.0</version>
-                <configuration>
-                    <doclint>none</doclint>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>javadoc</id>
-                        <goals><goal>jar</goal></goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-gpg-plugin</artifactId>
-                <version>3.2.8</version>
-                <configuration>
-                    <keyname>B7CCF545916A5FF5</keyname>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>sign</id>
-                        <phase>verify</phase>
-                        <goals><goal>sign</goal></goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.sonatype.central</groupId>
-                <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.12.0</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <publishingServerId>central</publishingServerId>
-                </configuration>
-            </plugin>
         </plugins>
         <resources>
             <resource>
@@ -219,6 +122,10 @@
             <id>faststats-releases</id>
             <url>https://repo.faststats.dev/releases</url>
         </repository>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/Nexus-Development-Studio/NexusGUI</url>
+        </repository>
     </repositories>
 
     <dependencyManagement>
@@ -236,14 +143,14 @@
         <dependency>
             <groupId>org.bstats</groupId>
             <artifactId>bstats-bukkit</artifactId>
-            <version>3.2.1</version>
+            <version>3.0.2</version>
             <scope>compile</scope>
         </dependency>
 
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.48</version>
+            <version>1.18.34</version>
             <scope>provided</scope>
         </dependency>
 
@@ -257,19 +164,19 @@
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
-            <version>20260814</version>
+            <version>20260719</version>
         </dependency>
 
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
             <artifactId>okhttp</artifactId>
-            <version>5.5.1</version>
+            <version>4.12.0</version>
         </dependency>
 
         <dependency>
-            <groupId>cc.synkdev.gui</groupId>
-            <artifactId>nexusgui</artifactId>
-            <version>1.2.4</version>
+            <groupId>com.github.Nexus-Development-Studio</groupId>
+            <artifactId>NexusGUI</artifactId>
+            <version>1.2.3</version>
         </dependency>
 
         <dependency>
@@ -304,7 +211,7 @@
         <dependency>
             <groupId>dev.faststats.metrics</groupId>
             <artifactId>bukkit</artifactId>
-            <version>0.31.0</version>
+            <version>0.30.1</version>
         </dependency>
     </dependencies>
 </project>

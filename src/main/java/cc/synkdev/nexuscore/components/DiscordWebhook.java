@@ -1,4 +1,4 @@
-package cc.synkdev.nexuscore.bukkit.objects;
+package cc.synkdev.nexuscore.components;
 
 import lombok.Getter;
 import lombok.Setter;

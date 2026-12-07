@@ -1,9 +1,8 @@
-package cc.synkdev.nexuscore.bukkit.manager;
+package cc.synkdev.nexuscore.bukkit;
 
-import cc.synkdev.nexuscore.bukkit.NexusCore;
 import cc.synkdev.nexuscore.bukkit.objects.PluginData;
-import cc.synkdev.nexuscore.bukkit.objects.NexusPlugin;
-import cc.synkdev.nexuscore.bukkit.objects.PluginUpdate;
+import cc.synkdev.nexuscore.components.NexusPlugin;
+import cc.synkdev.nexuscore.components.PluginUpdate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -134,10 +133,10 @@ public class Utils implements Listener {
 
     @EventHandler
     public void join (PlayerJoinEvent event) {
-        if (event.getPlayer().isOp()) NexusCore.getAvailableUpdates().forEach((s, _) -> {
+        if (event.getPlayer().isOp()) NexusCore.availableUpdates.forEach((s, _) -> {
             Player p = event.getPlayer();
-            p.sendMessage(core.prefix()+ChatColor.GOLD+Lang.translate("updateAvailable", s) + " "+s+"!");
-            p.sendMessage(core.prefix()+ChatColor.GOLD+Lang.translate("downloadHere", s)+": "+s.dlLink());
+            p.sendMessage(core.prefix+ChatColor.GOLD+Lang.translate("updateAvailable", s) + " "+s+"!");
+            p.sendMessage(core.prefix+ChatColor.GOLD+Lang.translate("downloadHere", s)+": "+s.dlLink());
         });
     }
 
@@ -145,7 +144,7 @@ public class Utils implements Listener {
         Map<String, Plugin> map = new HashMap<>();
         sCore.getPlugins().clear();
         for (Plugin pl : Bukkit.getPluginManager().getPlugins()) {
-            if (pl.getDescription().getAuthors().contains("Synk") || pl.getDescription().getAuthors().contains("Nexus Development Studio") || pl.getDescription().getAuthors().contains("NDS")) {
+            if (pl.getDescription().getAuthors().contains("Synk") || pl.getDescription().getAuthors().contains("Riddles")) {
                 map.put(pl.getName(), pl);
                 if (!sCore.versions.containsKey(pl.getName())) sCore.versions.put(pl.getName(), pl.getDescription().getVersion());
                 sCore.getPlugins().add(pl.getDescription().getName());

@@ -2,12 +2,9 @@ package cc.synkdev.nexuscore.bukkit;
 
 import cc.synkdev.nexuscore.bukkit.commands.NcCmd;
 import cc.synkdev.nexuscore.bukkit.commands.ReportCmd;
-import cc.synkdev.nexuscore.bukkit.manager.Lang;
-import cc.synkdev.nexuscore.bukkit.manager.UpdateChecker;
-import cc.synkdev.nexuscore.bukkit.manager.Utils;
 import cc.synkdev.nexuscore.bukkit.objects.PluginData;
-import cc.synkdev.nexuscore.bukkit.objects.NexusPlugin;
-import cc.synkdev.nexuscore.bukkit.objects.folia.NexusScheduler;
+import cc.synkdev.nexuscore.components.NexusPlugin;
+import cc.synkdev.nexuscore.components.folia.NexusScheduler;
 import co.aikar.commands.BukkitCommandManager;
 import dev.faststats.ErrorTracker;
 import dev.faststats.bukkit.BukkitContext;
@@ -31,7 +28,7 @@ public final class NexusCore extends JavaPlugin implements NexusPlugin {
     @Getter private static NexusCore instance;
     @Setter String prefix = ChatColor.translateAlternateColorCodes('&', "&8[&6NexusCore&8] » &r");
     @Setter @Getter static NexusPlugin pl = null;
-    @Getter static final Map<NexusPlugin, String> availableUpdates = new HashMap<>();
+    static final Map<NexusPlugin, String> availableUpdates = new HashMap<>();
     private final File configFile = new File(getDataFolder(), "config.yml");
     public FileConfiguration config = YamlConfiguration.loadConfiguration(configFile);
     public static String language = "en";
@@ -149,7 +146,7 @@ public final class NexusCore extends JavaPlugin implements NexusPlugin {
 
     @Override
     public String ver() {
-        return "2.3.0";
+        return "2.2.0";
     }
 
     @Override
@@ -160,6 +157,11 @@ public final class NexusCore extends JavaPlugin implements NexusPlugin {
     @Override
     public String prefix() {
         return prefix;
+    }
+
+    @Override
+    public String lang() {
+        return "https://synkdev.cc/storage/translations/lang-pld/NexusCore/lang-core.json";
     }
 
     @Override

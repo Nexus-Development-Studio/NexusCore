@@ -1,6 +1,5 @@
-package cc.synkdev.nexuscore.bukkit.manager;
+package cc.synkdev.nexuscore.bukkit;
 
-import cc.synkdev.nexuscore.bukkit.NexusCore;
 import cc.synkdev.nexuscore.bukkit.objects.PluginData;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -12,6 +11,7 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -44,9 +44,11 @@ public class UpdateChecker {
 
     public static List<PluginData> checkOutated() {
         NexusCore.setPl(NexusCore.getInstance());
+        List<Plugin> synkPlugs = new ArrayList<>();
         core.getPlugins().clear();
         for (Plugin pl : Bukkit.getPluginManager().getPlugins()) {
             if (pl.getDescription().getAuthors().contains("Synk") || pl.getDescription().getAuthors().contains("NDS") || pl.getDescription().getAuthors().contains("Nexus Development Studio")) {
+                synkPlugs.add(pl);
                 if (!core.versions.containsKey(pl.getName())) core.versions.put(pl.getName(), pl.getDescription().getVersion());
                 core.getPlugins().add(pl.getDescription().getName());
             }
@@ -57,7 +59,6 @@ public class UpdateChecker {
                 .filter(pluginData -> !pluginData.getDisabled())
                 .filter(pluginData -> pluginData.getVersionCurr() != null)
                 .filter(pluginData -> !pluginData.getVersionCurr().endsWith("-DEV"))
-                .filter(pluginData -> !pluginData.getVersionCurr().endsWith("-SNAPSHOT"))
                 .filter(pluginData -> !pluginData.getVersionCurr().equals(pluginData.getVersionNew()))
                 .toList();
     }
