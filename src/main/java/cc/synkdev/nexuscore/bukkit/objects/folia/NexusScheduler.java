@@ -1,4 +1,4 @@
-package cc.synkdev.nexuscore.components.folia;
+package cc.synkdev.nexuscore.bukkit.objects.folia;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
@@ -9,6 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
+@SuppressWarnings({"unused", "JavaReflectionMemberAccess"})
 public final class NexusScheduler {
     private NexusScheduler() {
         /* This utility class should not be instantiated */
@@ -39,16 +40,11 @@ public final class NexusScheduler {
 
         if (FOLIA) {
             try {
-                Object scheduler = Bukkit.class
-                        .getMethod("getGlobalRegionScheduler")
-                        .invoke(null);
 
                 Class<?> globalClass = Class.forName(
                         "io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler");
                 Class<?> asyncClass = Class.forName(
                         "io.papermc.paper.threadedregions.scheduler.AsyncScheduler");
-                Class<?> taskClass = Class.forName(
-                        "io.papermc.paper.threadedregions.scheduler.ScheduledTask");
 
                 getGlobalScheduler = Bukkit.class.getMethod("getGlobalRegionScheduler");
                 getAsyncScheduler = Bukkit.class.getMethod("getAsyncScheduler");
@@ -181,10 +177,6 @@ public final class NexusScheduler {
     public static void runTask(Plugin plugin, Runnable task) {
         if (FOLIA) {
             try {
-                Object scheduler = Bukkit.class
-                        .getMethod("getGlobalRegionScheduler")
-                        .invoke(null);
-
                 globalRun.invoke(
                         global(),
                         plugin,
