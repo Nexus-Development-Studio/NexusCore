@@ -11,9 +11,6 @@ permissions:
   nexuscore.command.reload:
     description: Reload the plugin
     default: op
-  nexuscore.command.support:
-    description: Use the remote support feature
-    default: op
   nexuscore.command.checkupdates:
     description: Check NDS plugins updates (manually)
     default: op
