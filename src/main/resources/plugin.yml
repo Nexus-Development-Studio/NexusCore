@@ -17,5 +17,3 @@ permissions:
   nexuscore.command.checkupdates:
     description: Check NDS plugins updates (manually)
     default: op
-softdepend:
-  - RemoteSupportNexus
